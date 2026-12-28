@@ -136,6 +136,26 @@ function setupHandRise() {
   observer.observe(hand);
 }
 
+function setupCalendarMenu() {
+  const menu = document.querySelector('.add-cal');
+  if (!menu) return;
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.add-cal') || event.target.closest('.add-cal-menu a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+}
+
+function setFooterYear() {
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+}
+
 function setupAnchorTracking() {
   document.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
@@ -264,6 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMobileMenu();
   setupDropdowns();
   setupHandRise();
+  setupCalendarMenu();
+  setFooterYear();
   setupAnchorTracking();
   setupContactForm();
   trackEvent('page_view');
