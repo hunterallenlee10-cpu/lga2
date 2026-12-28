@@ -379,9 +379,16 @@ header.is-stuck{position:fixed; box-shadow:0 6px 24px rgba(12,21,67,.12); animat
 
 /* ---------- Gallery ---------- */
 .gallery-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;}
-.gallery-grid img{width:100%; aspect-ratio:1; object-fit:cover; object-position:50% 62%;}
+.gallery-grid img{width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 62%;}
 .gallery-grid:has(> :nth-child(4)){grid-template-columns:repeat(2, minmax(0,1fr));}
 .gallery-grid:has(> :nth-child(4)) img{aspect-ratio:5/4;}
+/* Five photos: three across, then a wider pair */
+.gallery-grid:has(> :nth-child(5):last-child){grid-template-columns:repeat(6, minmax(0,1fr));}
+.gallery-grid:has(> :nth-child(5):last-child) img{grid-column:span 2; aspect-ratio:1;}
+.gallery-grid:has(> :nth-child(5):last-child) img:nth-child(n+4){grid-column:span 3; aspect-ratio:4/3;}
+.gallery-grid:has(> :nth-child(5):last-child) img:nth-child(5){object-position:50% 0;}
+.gallery-grid:has(> :nth-child(6)){grid-template-columns:repeat(3, minmax(0,1fr));}
+.gallery-grid:has(> :nth-child(6)) img{aspect-ratio:1;}
 #gallery{padding-top:0;}
 /* One event's photos: a wide lead shot beside a tall one, then an even pair */
 .event-photos{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:16px;}
@@ -407,7 +414,7 @@ header.is-stuck{position:fixed; box-shadow:0 6px 24px rgba(12,21,67,.12); animat
   .event-photos img:nth-child(2){grid-column:1/-1; height:auto; min-height:0; aspect-ratio:4/5;}
   .event-photos.even img:nth-child(n){grid-column:1/-1;}
 }
-@media(max-width:640px){ .gallery-grid, .gallery-grid:has(> :nth-child(4)){grid-template-columns:minmax(0,1fr);} .gallery-grid img{aspect-ratio:5/4;} }
+@media(max-width:640px){ .gallery-grid, .gallery-grid:has(> :nth-child(4)){grid-template-columns:minmax(0,1fr);} .gallery-grid img{aspect-ratio:5/4;} .gallery-grid:has(> :nth-child(5)){grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:12px;} .gallery-grid:has(> :nth-child(5):last-child) img:nth-child(n){grid-column:auto; aspect-ratio:1;} .gallery-grid:has(> :nth-child(5):last-child) img:first-child{grid-column:1/-1; aspect-ratio:4/3;} }
 
 /* ---------- Numbers ---------- */
 .numbers-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(40px, 6vw, 88px); align-items:center;}
