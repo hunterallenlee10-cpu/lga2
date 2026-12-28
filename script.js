@@ -189,7 +189,7 @@ async function setupNextEvent() {
     const time = (date) => show(date, { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\s/g, '').toLowerCase();
     const isMeeting = next.title.includes('GBM');
     const title = next.title.replace('TFF GBM', 'general body meeting');
-    const place = isMeeting ? 'Location sent by email and posted on our Instagram.' : (next.location ? `${next.location}.` : '');
+    const place = isMeeting ? 'Location will be posted on our website, GroupMe, and Instagram.' : (next.location ? `${next.location}.` : '');
     const when = show(next.start, { weekday: 'long' }) + (next.allDay ? '' : `, ${time(next.start)} to ${time(next.end)}`);
     const values = {
       month: show(next.start, { month: 'short' }),
