@@ -293,6 +293,13 @@ header.is-stuck{position:fixed; box-shadow:0 6px 24px rgba(12,21,67,.12); animat
 .quote-inner span{display:block; padding-top:18px; border-top:1px solid var(--blue); font-weight:600; color:var(--blue);}
 #mission{padding-top:clamp(72px, 9vw, 128px);}
 
+/* ---------- In the news ---------- */
+.news h2{margin-bottom:16px;}
+.news p{color:var(--ink-soft); max-width:560px;}
+.news blockquote{margin:24px 0 28px; padding-top:20px; border-top:1px solid var(--blue); font-family:var(--display); font-weight:600; font-size:1.4rem; line-height:1.35;}
+.news cite{display:block; margin-top:8px; font-family:var(--body); font-style:normal; font-size:16px; color:var(--blue);}
+.news .frame img{object-position:50% 70%;}
+
 /* ---------- Section heading ---------- */
 .section-head{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:20px clamp(32px, 6vw, 88px); align-items:end; margin-bottom:clamp(36px, 4.5vw, 60px);}
 .section-head > p{color:var(--ink-soft);}
@@ -313,10 +320,11 @@ header.is-stuck{position:fixed; box-shadow:0 6px 24px rgba(12,21,67,.12); animat
 .card-grid:has(> .p-card > .icon){grid-template-columns:repeat(6, minmax(0,1fr));}
 .p-card:has(> .icon){grid-column:span 2; padding-top:26px; border-top:1px solid var(--blue);}
 .p-card:has(> .icon):nth-child(n+4){grid-column:span 3;}
+.card-grid:has(> .p-card:nth-child(4):last-child) > .p-card:has(> .icon){grid-column:span 3;}
 .p-card > .icon{margin-bottom:18px;}
 @media(max-width:860px){
   .card-grid, .card-grid:has(> .p-card > .icon){grid-template-columns:minmax(0,1fr);}
-  .p-card:has(> .icon):nth-child(n){grid-column:auto;}
+  .p-card:has(> .icon):nth-child(n), .card-grid:has(> .p-card:nth-child(4):last-child) > .p-card:has(> .icon){grid-column:auto;}
 }
 
 /* ---------- Text blocks on inner pages ---------- */
