@@ -369,7 +369,7 @@ header.is-stuck{position:fixed; box-shadow:0 6px 24px rgba(12,21,67,.12); animat
 .section-action{margin-top:clamp(36px, 4vw, 52px);}
 
 /* ---------- Leadership ---------- */
-.leaders{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:44px clamp(24px, 3vw, 44px);}
+.leaders{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:44px clamp(24px, 3vw, 44px);}
 .leader{padding-top:22px; border-top:1px solid var(--blue);}
 .leader .eyebrow{margin-bottom:6px;}
 .leader h3{font-size:1.45rem;}
@@ -569,6 +569,27 @@ header.is-stuck{position:fixed; box-shadow:0 6px 24px rgba(12,21,67,.12); animat
 .faq details p{padding:0 48px 24px 4px; color:var(--ink-soft); max-width:680px;}
 .faq p a, .card p a{color:var(--blue); font-weight:600; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere;}
 @media(max-width:860px){ .faq-group{grid-template-columns:minmax(0,1fr);} .faq details p{padding-right:20px;} }
+
+/* ---------- Student resources ---------- */
+.resource{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:24px clamp(32px, 6vw, 88px); align-items:start;}
+.resource + .resource{margin-top:clamp(56px, 7vw, 96px); padding-top:clamp(56px, 7vw, 96px); border-top:1px solid var(--blue);}
+.resource h2{margin-bottom:16px;}
+.resource h2 + p{font-size:1.1rem; color:var(--ink-soft);}
+.resource h3{margin-bottom:10px; font-size:1.4rem;}
+.resource .plain-list{margin-bottom:24px;}
+.resource .plain-list + p{margin-bottom:24px;}
+.resource h3 + p + .plain-list{margin-top:14px;}
+.resource .plain-list li{padding:12px 0;}
+.resource .btn-row{margin-top:24px;}
+.resource p a{color:var(--blue); font-weight:600; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere;}
+.checked{margin-top:40px; color:var(--ink-soft);}
+.help-now{padding:clamp(40px, 5vw, 60px) 0; background:var(--tint);}
+.help-now .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:16px clamp(32px, 6vw, 88px);}
+.help-now h2{font-size:clamp(1.5rem, 2.4vw, 2rem);}
+.help-now ul{list-style:none;}
+.help-now li + li{margin-top:10px;}
+.help-now a{color:var(--blue); font-weight:700; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+@media(max-width:860px){ .resource, .help-now .wrap{grid-template-columns:minmax(0,1fr);} }
 
 /* ---------- Terms ---------- */
 .terms > div{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:10px clamp(32px, 6vw, 88px); padding:30px 0; border-top:1px solid var(--line);}
