@@ -28,7 +28,7 @@ function setActiveNav() {
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a, .mobile-menu a').forEach((link) => {
     const href = link.getAttribute('href') || '';
-    if (!href || href.startsWith('#')) return;
+    if (!href || href.includes('#')) return;
     const hrefPath = href.split('#')[0].split('?')[0];
     const isHome = currentPath === 'index.html' && (hrefPath === 'index.html' || hrefPath === '');
     if (hrefPath === currentPath || isHome) {
@@ -40,7 +40,7 @@ function setActiveNav() {
 
   document.querySelectorAll('.nav-links .dropdown-toggle').forEach((toggle) => {
     const href = toggle.getAttribute('href') || '';
-    if (!href || href.startsWith('#')) return;
+    if (!href || href.includes('#')) return;
     const hrefPath = href.split('#')[0].split('?')[0];
     const isHome = currentPath === 'index.html' && (hrefPath === 'index.html' || hrefPath === '');
     if (hrefPath === currentPath || isHome) {
@@ -55,8 +55,19 @@ function setupMobileMenu() {
   const burger = document.querySelector('.burger');
   const menu = document.getElementById('mmenu');
   if (burger && menu) {
+    const header = document.querySelector('header');
+    const setOpen = (open) => {
+      menu.classList.toggle('open', open);
+      header.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    burger.setAttribute('aria-controls', 'mmenu');
+    setOpen(false);
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
     burger.addEventListener('click', () => {
-      menu.classList.toggle('open');
+      setOpen(!menu.classList.contains('open'));
       trackEvent('mobile_menu_toggle');
     });
   }
@@ -76,6 +87,11 @@ function setupDropdowns() {
     if (!toggle || !menu) return;
 
     toggle.addEventListener('click', (event) => {
+      // "Our Cause" is a real page. With a mouse its menu is already open on
+      // hover, so the click goes to the page; on touch the first tap opens
+      // the menu and a second tap goes to the page.
+      const isPageLink = toggle.tagName === 'A';
+      if (isPageLink && (window.matchMedia('(hover: hover)').matches || dropdown.classList.contains('open'))) return;
       event.preventDefault();
       const shouldOpen = !dropdown.classList.contains('open');
       closeAllDropdowns();
@@ -97,6 +113,27 @@ function setupDropdowns() {
       closeAllDropdowns();
     }
   });
+}
+
+// The header sits over the hero, then turns solid and follows the page.
+function setupStickyHeader() {
+  const header = document.querySelector('header');
+  if (!header) return;
+  const update = () => header.classList.toggle('is-stuck', window.scrollY > 140);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+function setupHandRise() {
+  const hand = document.querySelector('.hand');
+  if (!hand || !('IntersectionObserver' in window)) return;
+  hand.classList.add('will-rise');
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    hand.classList.add('has-risen');
+    observer.disconnect();
+  }, { threshold: 0.35 });
+  observer.observe(hand);
 }
 
 function setupAnchorTracking() {
@@ -223,8 +260,10 @@ function setupContactForm() {
 
 document.addEventListener('DOMContentLoaded', () => {
   setActiveNav();
+  setupStickyHeader();
   setupMobileMenu();
   setupDropdowns();
+  setupHandRise();
   setupAnchorTracking();
   setupContactForm();
   trackEvent('page_view');
